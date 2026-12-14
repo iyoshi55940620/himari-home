@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9f2ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ひまり">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ひまりのお部屋</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#20343b}
+body{min-height:100svh;background:linear-gradient(145deg,#dff5f1,#c8e9e5 55%,#e9f4ef);padding:env(safe-area-inset-top) clamp(14px,3vw,34px) env(safe-area-inset-bottom)}
+main{width:min(100%,1000px);min-height:100svh;margin:auto;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,24px);padding:clamp(10px,2vh,22px) 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.clock{font-size:clamp(2.6rem,7vw,5rem);font-weight:750;letter-spacing:-.05em;line-height:1}
+.date{font-size:clamp(1rem,2vw,1.3rem);color:#536c70;margin-top:7px}
+.weather{background:#526a70;color:white;border-radius:18px;padding:13px 16px;text-align:center;min-width:130px}
+.weather b{display:block;font-size:clamp(1rem,2vw,1.3rem)}
+.weather small{font-size:.78rem}
+a{color:white;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
+.talk{flex:1;min-height:190px;border-radius:30px;background:#168448;box-shadow:0 8px 0 #0e6536,0 14px 30px #164b3830;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:24px}
+.symbol{font-size:clamp(3rem,8vw,5rem)}.label{font-size:clamp(2rem,5vw,3.5rem);font-weight:800}.sub{font-size:clamp(1rem,2.4vw,1.35rem)}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.call{border-radius:22px;padding:16px 10px;min-height:100px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:clamp(1.15rem,3vw,1.7rem);font-weight:750}
+.call .phone{font-size:2rem}.yosh{background:#2463b5;box-shadow:0 5px 0 #174984}.nao{background:#c74747;box-shadow:0 5px 0 #963333}
+.end{background:#30343b;border-radius:18px;padding:14px;font-size:clamp(1.05rem,2.5vw,1.4rem);font-weight:700}
+.note{text-align:center;color:#587075;font-size:.8rem}
+a:active{filter:brightness(.94);transform:translateY(2px)}
+@media(orientation:landscape){main{gap:10px}.talk{min-height:130px}.call{min-height:76px;padding:9px}.symbol{font-size:2.5rem}.end{padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="clock" id="clock">--:--</div><div class="date" id="date">日付</div></div>
+<div class="weather"><b id="weatherTitle">お天気</b><small id="weatherText">天気情報は次の段階で接続します</small></div>
+</header>
+<a class="talk" href="shortcuts://run-shortcut?name=%E3%81%8A%E8%A9%B1%E3%81%97%E3%81%99%E3%82%8B"><span class="symbol">🎙</span><span class="label">お話しする</span><span class="sub">ひまりとお話ししましょう</span></a>
+<section class="calls">
+<a class="call yosh" href="shortcuts://run-shortcut?name=%E4%BD%B3%E5%BD%A6%E3%81%AB%E9%9B%BB%E8%A9%B1"><span class="phone">☎</span><span>佳彦に電話</span><small>音声通話</small></a>
+<a class="call nao" href="shortcuts://run-shortcut?name=%E7%9B%B4%E5%AD%90%E3%81%AB%E9%9B%BB%E8%A9%B1"><span class="phone">☎</span><span>直子に電話</span><small>音声通話</small></a>
+</section>
+<a class="end" href="shortcuts://run-shortcut?name=%E4%BC%9A%E8%A9%B1%E7%B5%82%E3%82%8F%E3%82%8A%E3%81%BE%E3%81%99">✕　会話を終わる</a>
+<div class="note">ひまりのお部屋</div>
+</main>
+<script>
+function tick(){
+ const d=new Date();
+ document.getElementById('clock').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',hour12:false});
+ document.getElementById('date').textContent=d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+}
+tick();setInterval(tick,1000);
+</script>
+</body></html>

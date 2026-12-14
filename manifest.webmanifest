@@ -1,0 +1,17 @@
+{
+  "name": "ひまりのお部屋",
+  "short_name": "ひまり",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d9f2ef",
+  "theme_color": "#d9f2ef",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
